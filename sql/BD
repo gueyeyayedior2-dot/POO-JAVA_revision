@@ -1,0 +1,31 @@
+
+CREATE DATABASE IF NOT EXISTS gestion_abonnements CHARACTER SET utf8mb4;
+USE gestion_abonnements;
+
+ Table des usagers
+CREATE TABLE usager (
+    numero_id VARCHAR(20)  PRIMARY KEY,
+    nom       VARCHAR(100) NOT NULL,
+    email     VARCHAR(150) NOT NULL,
+    age       INT          NOT NULL CHECK (age >= 16)
+);
+
+ Table des abonnements (type = MENSUEL, ANNUEL ou ETUDIANT)
+CREATE TABLE abonnement (
+    code        VARCHAR(20)   PRIMARY KEY,
+    type        VARCHAR(20)   NOT NULL,
+    prix        DECIMAL(10,2) NOT NULL CHECK (prix > 0),
+    duree_jours INT           NOT NULL CHECK (duree_jours >= 7),
+    remise      DOUBLE        NULL CHECK (remise IS NULL OR (remise >= 0 AND remise <= 50))
+);
+
+
+CREATE TABLE souscription (
+    id                INT AUTO_INCREMENT PRIMARY KEY,
+    id_usager         VARCHAR(20) NOT NULL,
+    code_abonnement   VARCHAR(20) NOT NULL,
+    date_souscription TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id_usager)       REFERENCES usager(numero_id),
+    FOREIGN KEY (code_abonnement) REFERENCES abonnement(code),
+    UNIQUE (id_usager, code_abonnement)   -- pas 2 fois le même abonnement
+);
