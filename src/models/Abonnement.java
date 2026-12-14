@@ -45,7 +45,7 @@ public abstract class Abonnement {
         this.dureeJours = dureeJours;
     }
 
-    // Prix réellement payé (l'abonnement étudiant le modifie avec la remise)
+   
     public double getPrixFinal() {
         return prix;
     }

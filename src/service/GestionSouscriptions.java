@@ -52,8 +52,8 @@ public class GestionSouscriptions {
             throw new LimiteAbonnementException("Un usager ne peut pas avoir plus de " + LIMITE + " abonnements.");
         }
 
-        dao.ajouter(idUsager, ab.getCode());                 // base de données
-        souscriptions.add(new Souscription(idUsager, ab));   // liste
+        dao.ajouter(idUsager, ab.getCode());
+        souscriptions.add(new Souscription(idUsager, ab));
     }
 
     public List<Abonnement> abonnementsUsager(String idUsager) {
